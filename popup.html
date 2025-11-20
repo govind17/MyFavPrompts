@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favourite Prompts</title>
+  <link rel="stylesheet" href="bulma.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <section class="section compact-section">
+    <div class="container">
+      <h1 class="title is-5">My Favourite Prompts</h1>
+
+      <div class="field search-field">
+        <div class="control has-icons-right">
+          <input class="input is-small" type="text" id="searchInput" placeholder="Search categories...">
+          <span class="icon is-small is-right clear-icon" id="clearSearchBtn">
+            <span>×</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="field">
+        <button class="button is-small is-fullwidth" id="addCategoryBtn">
+          <span class="icon is-small">
+            <span>+</span>
+          </span>
+          <span>New Category</span>
+        </button>
+      </div>
+
+      <div id="categoriesContainer"></div>
+    </div>
+  </section>
+
+  <footer class="footer-link">
+    <p class="is-size-7">Enjoying this extension? <a href="https://buymeacoffee.com/govindshukj" target="_blank">Buy me
+        a coffee ☕</a></p>
+  </footer>
+
+  <!-- Add/Edit Category Modal -->
+  <div class="modal" id="categoryModal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+      <header class="modal-card-head">
+        <p class="modal-card-title" id="categoryModalTitle">Add New Category</p>
+        <button class="delete" aria-label="close" id="closeCategoryModal"></button>
+      </header>
+      <section class="modal-card-body">
+        <div class="field">
+          <label class="label">Category Name</label>
+          <div class="control">
+            <input class="input" type="text" id="categoryNameInput" placeholder="Enter category name">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="control has-icons-left">
+            <input class="input is-small" type="text" id="modalSearchInput" placeholder="Filter platforms...">
+            <span class="icon is-small is-left">
+              <span>🔍</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="platform-field" data-platform="chatgpt">
+          <div class="field">
+            <label class="label">ChatGPT Prompt</label>
+            <div class="control">
+              <textarea class="textarea" id="categoryPromptChatGPTInput"
+                placeholder="Enter prompt for ChatGPT (optional)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="platform-field" data-platform="claude">
+          <div class="field">
+            <label class="label">Claude Prompt</label>
+            <div class="control">
+              <textarea class="textarea" id="categoryPromptClaudeInput"
+                placeholder="Enter prompt for Claude (optional)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="platform-field" data-platform="deepseek">
+          <div class="field">
+            <label class="label">DeepSeek Prompt</label>
+            <div class="control">
+              <textarea class="textarea" id="categoryPromptDeepSeekInput"
+                placeholder="Enter prompt for DeepSeek (optional)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="platform-field" data-platform="gemini">
+          <div class="field">
+            <label class="label">Gemini Prompt</label>
+            <div class="control">
+              <textarea class="textarea" id="categoryPromptGeminiInput"
+                placeholder="Enter prompt for Gemini (optional)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="platform-field" data-platform="grok">
+          <div class="field">
+            <label class="label">Grok (X AI) Prompt</label>
+            <div class="control">
+              <textarea class="textarea" id="categoryPromptXAIInput"
+                placeholder="Enter prompt for Grok (optional)"></textarea>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="notification is-info is-light is-small">
+          <p class="is-size-7">💡 Set prompts for any AI platform. Leave blank to skip.</p>
+        </div>
+      </section>
+      <footer class="modal-card-foot">
+        <button class="button is-success" id="saveCategoryBtn">Save</button>
+        <button class="button" id="cancelCategoryBtn">Cancel</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
